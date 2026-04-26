@@ -5,7 +5,6 @@ import {
   Card, 
   CardContent, 
   CardDescription, 
-  CardFooter, 
   CardHeader, 
   CardTitle 
 } from "@/components/ui/card"
@@ -14,12 +13,9 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Switch } from "@/components/ui/switch"
 import { 
-  Settings as SettingsIcon, 
   User, 
   Shield, 
-  Bell, 
   Monitor, 
-  Globe, 
   Save, 
   Building2,
   Clock,

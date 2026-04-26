@@ -12,7 +12,6 @@ import {
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { 
-  Plus, 
   UserPlus, 
   Activity, 
   Clock, 
@@ -27,9 +26,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
+  DropdownMenuGroup,
   DropdownMenuItem, 
   DropdownMenuLabel, 
-  DropdownMenuSeparator, 
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu"
 import { toast } from "sonner"
@@ -41,7 +40,7 @@ const initialQueue = [
 ]
 
 export default function PoliGigiPage() {
-  const [queue, setQueue] = useState(initialQueue)
+  const [queue] = useState(initialQueue)
 
   const handleCall = (no: string) => {
     toast.success(`Memanggil antrean ${no} ke Ruang Poli Gigi`)

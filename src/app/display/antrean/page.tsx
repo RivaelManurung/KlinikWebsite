@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Volume2, Clock, Calendar, Activity, ChevronRight, UserCheck, MapPin } from "lucide-react"
+import { Volume2, Clock, Calendar, Activity, UserCheck, MapPin } from "lucide-react"
 
 /**
  * CLEAN PROFESSIONAL MEDICAL DISPLAY
@@ -14,7 +14,7 @@ export default function QueueMonitorPage() {
   const [time, setTime] = useState(new Date())
 
   useEffect(() => {
-    setMounted(true)
+    setTimeout(() => setMounted(true), 0)
     const timer = setInterval(() => setTime(new Date()), 1000)
     return () => clearInterval(timer)
   }, [])

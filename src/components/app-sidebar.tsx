@@ -27,10 +27,6 @@ import {
   Pill,
   CreditCard,
   BarChart,
-  Settings,
-  PlusCircle,
-  Clock,
-  ClipboardList,
   ChevronRight,
 } from "lucide-react"
 
@@ -40,7 +36,26 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 
-const data = {
+interface NavItem {
+  title: string
+  url: string
+  icon?: React.ElementType
+  isActive?: boolean
+  items?: {
+    title: string
+    url: string
+  }[]
+}
+
+interface NavGroup {
+  label: string
+  items: NavItem[]
+}
+
+const data: {
+  versions: string[]
+  groups: NavGroup[]
+} = {
   versions: ["Klinik Sehat v1.0", "Klinik Pratama v2.0"],
   groups: [
     {
@@ -164,7 +179,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 {group.items.map((item) => (
                   <SidebarMenuItem key={item.title}>
                     <Collapsible
-                      defaultOpen={(item as any).isActive}
+                      defaultOpen={item.isActive}
                       className="group/collapsible"
                     >
                       <CollapsibleTrigger

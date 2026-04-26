@@ -9,15 +9,13 @@ import { toast } from "sonner"
 export default function KioskPage() {
   const [isPrinting, setIsPrinting] = useState(false)
   const [lastTicket, setLastTicket] = useState<string | null>(null)
-  const [selectedPoli, setSelectedPoli] = useState<string | null>(null)
 
   const handlePrintTicket = (poli: string, prefix: string) => {
-    setSelectedPoli(poli)
     setIsPrinting(true)
-    const ticketNo = `${prefix}-${Math.floor(Math.random() * 999).toString().padStart(3, '0')}`
     
     // Simulate printing delay
     setTimeout(() => {
+      const ticketNo = `${prefix}-${Math.floor(Math.random() * 999).toString().padStart(3, '0')}`
       setIsPrinting(false)
       setLastTicket(ticketNo)
       toast.success(`Tiket ${ticketNo} berhasil dicetak!`)
@@ -25,7 +23,6 @@ export default function KioskPage() {
       // Auto-clear after 10 seconds to return to home
       setTimeout(() => {
         setLastTicket(null)
-        setSelectedPoli(null)
       }, 10000)
     }, 2000)
   }
@@ -200,7 +197,6 @@ export default function KioskPage() {
                   className="w-full h-20 text-2xl font-black rounded-3xl bg-slate-900 text-white hover:bg-slate-800 transition-all shadow-xl" 
                   onClick={() => {
                     setLastTicket(null)
-                    setSelectedPoli(null)
                   }}
                 >
                   TUTUP

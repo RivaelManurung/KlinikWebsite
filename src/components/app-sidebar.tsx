@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { SearchForm } from "@/components/search-form"
 import { VersionSwitcher } from "@/components/version-switcher"
+import Link from "next/link"
 import {
   Sidebar,
   SidebarContent,
@@ -63,11 +64,12 @@ const data: {
       items: [
         {
           title: "Dashboard",
-          url: "/dashboard",
+          url: "/",
           icon: LayoutDashboard,
           isActive: true,
           items: [
-            { title: "Statistik Utama", url: "/dashboard" },
+            { title: "Dashboard Utama", url: "/" },
+            { title: "Statistik & Antrian", url: "/dashboard" },
             { title: "Antrian Real-time", url: "/dashboard/antrian" },
           ],
         },
@@ -197,9 +199,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                             <SidebarMenuSubItem key={subItem.title}>
                               <SidebarMenuSubButton
                                 render={
-                                  <a href={subItem.url}>
+                                  <Link href={subItem.url}>
                                     <span>{subItem.title}</span>
-                                  </a>
+                                  </Link>
                                 }
                               />
                             </SidebarMenuSubItem>

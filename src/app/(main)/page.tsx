@@ -1,73 +1,82 @@
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Stethoscope, Users, Calendar, Activity, ArrowRight } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Stethoscope, Users, Calendar, Activity, ArrowRight, TrendingUp, DollarSign } from "lucide-react"
 import Link from "next/link"
+import { createClient } from "@/utils/supabase/server"
+import { formatNumber } from "@/lib/utils"
 
-export default function Home() {
+export default async function Home() {
+  const supabase = await createClient()
+
+  // Fetch quick stats
+  const { count: patientCount } = await supabase.from('pasien').select('*', { count: 'exact', head: true })
+  const { count: appointmentCount } = await supabase.from('janji_temu').select('*', { count: 'exact', head: true })
+  const { data: billingData } = await supabase.from('billing').select('amount')
+  
+  const totalRevenue = billingData?.reduce((acc, curr) => acc + (Number(curr.amount) || 0), 0) || 0
+
   return (
-    <div className="flex flex-col gap-8 py-4">
+    <div className="space-y-8">
       <div className="flex flex-col gap-2">
-        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
-          Selamat Datang, Admin
+        <h1 className="text-4xl font-bold tracking-tight">
+          Selamat Datang Kembali
         </h1>
-        <p className="text-xl text-muted-foreground">
-          Sistem Informasi Manajemen Klinik (Clinic CRM) Terintegrasi.
+        <p className="text-lg text-muted-foreground">
+          Monitor dan kelola seluruh operasional klinik dalam satu platform terintegrasi.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="relative overflow-hidden group">
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card className="relative overflow-hidden group border-primary/20 bg-primary/5">
           <CardHeader>
-            <Users className="h-8 w-8 text-primary mb-2" />
+            <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-2">
+              <Users className="h-6 w-6" />
+            </div>
             <CardTitle>Manajemen Pasien</CardTitle>
-            <CardDescription>Kelola data demografis dan riwayat pasien.</CardDescription>
+            <CardDescription>Kelola data demografis dan riwayat kunjungan pasien.</CardDescription>
           </CardHeader>
           <CardContent>
             <Link href="/pasien">
-              <Button variant="ghost" className="p-0 group-hover:translate-x-1 transition-transform">
-                Buka Data Pasien <ArrowRight className="ml-2 h-4 w-4" />
+              <Button variant="ghost" className="p-0 hover:bg-transparent hover:text-primary transition-all group-hover:gap-3 gap-2">
+                Buka Data Pasien <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </CardContent>
-          <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-            <Users className="h-24 w-24" />
-          </div>
         </Card>
 
         <Card className="relative overflow-hidden group">
           <CardHeader>
-            <Calendar className="h-8 w-8 text-primary mb-2" />
+            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center text-foreground mb-2">
+              <Calendar className="h-6 w-6" />
+            </div>
             <CardTitle>Janji Temu</CardTitle>
-            <CardDescription>Jadwalkan kunjungan dan kelola antrian.</CardDescription>
+            <CardDescription>Jadwalkan kunjungan dan monitor antrean poliklinik.</CardDescription>
           </CardHeader>
           <CardContent>
             <Link href="/janji-temu">
-              <Button variant="ghost" className="p-0 group-hover:translate-x-1 transition-transform">
-                Lihat Jadwal <ArrowRight className="ml-2 h-4 w-4" />
+              <Button variant="ghost" className="p-0 hover:bg-transparent hover:text-primary transition-all group-hover:gap-3 gap-2">
+                Lihat Jadwal <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </CardContent>
-           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-            <Calendar className="h-24 w-24" />
-          </div>
         </Card>
 
         <Card className="relative overflow-hidden group">
           <CardHeader>
-            <Stethoscope className="h-8 w-8 text-primary mb-2" />
-            <CardTitle>Layanan Medis</CardTitle>
-            <CardDescription>Input rekam medis dan hasil pemeriksaan.</CardDescription>
+            <div className="h-10 w-10 rounded-lg bg-muted flex items-center justify-center text-foreground mb-2">
+              <Stethoscope className="h-6 w-6" />
+            </div>
+            <CardTitle>Rekam Medis</CardTitle>
+            <CardDescription>Input SOAP, resep obat, dan hasil pemeriksaan penunjang.</CardDescription>
           </CardHeader>
           <CardContent>
             <Link href="/rekam-medis">
-              <Button variant="ghost" className="p-0 group-hover:translate-x-1 transition-transform">
-                Rekam Medis <ArrowRight className="ml-2 h-4 w-4" />
+              <Button variant="ghost" className="p-0 hover:bg-transparent hover:text-primary transition-all group-hover:gap-3 gap-2">
+                E-Medical Record <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
           </CardContent>
-           <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-            <Stethoscope className="h-24 w-24" />
-          </div>
         </Card>
       </div>
 
@@ -75,46 +84,45 @@ export default function Home() {
         <Card>
           <CardHeader>
             <div className="flex items-center justify-between">
-              <CardTitle>Status Klinik</CardTitle>
-              <Activity className="h-4 w-4 text-green-500 animate-pulse" />
+              <CardTitle className="text-lg">Status Klinik Real-time</CardTitle>
+              <Activity className="h-4 w-4 text-emerald-500 animate-pulse" />
             </div>
-            <CardDescription>Kondisi operasional saat ini.</CardDescription>
+            <CardDescription>Kondisi operasional saat ini di seluruh poli.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex items-center justify-between py-2 border-b">
-              <span className="text-sm font-medium">Antrian Berjalan</span>
-              <span className="text-sm font-bold">12 Pasien</span>
+            <div className="flex items-center justify-between py-3 border-b">
+              <span className="text-sm font-medium text-muted-foreground">Total Pasien Terdaftar</span>
+              <Badge variant="secondary" className="font-bold">{patientCount || 0} Pasien</Badge>
             </div>
-            <div className="flex items-center justify-between py-2 border-b">
-              <span className="text-sm font-medium">Dokter Praktik</span>
-              <span className="text-sm font-bold">4 Dokter</span>
+            <div className="flex items-center justify-between py-3 border-b">
+              <span className="text-sm font-medium text-muted-foreground">Janji Temu Mendatang</span>
+              <span className="text-sm font-bold">{appointmentCount || 0} Jadwal</span>
             </div>
-            <div className="flex items-center justify-between py-2">
-              <span className="text-sm font-medium">Waktu Tunggu Estimasi</span>
-              <span className="text-sm font-bold text-yellow-600">~25 Menit</span>
+            <div className="flex items-center justify-between py-3">
+              <span className="text-sm font-medium text-muted-foreground">Status Sistem</span>
+              <span className="text-sm font-bold text-emerald-600 flex items-center gap-1">
+                <TrendingUp className="h-3 w-3" /> Online & Sinkron
+              </span>
             </div>
           </CardContent>
         </Card>
         
-        <Card className="bg-primary text-primary-foreground">
+        <Card className="bg-slate-900 text-white border-none shadow-xl flex flex-col justify-between">
           <CardHeader>
-            <CardTitle>Ringkasan Harian</CardTitle>
-            <CardDescription className="text-primary-foreground/70">Statistik performa hari ini.</CardDescription>
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-lg">Ringkasan Finansial</CardTitle>
+              <DollarSign className="h-4 w-4 opacity-70" />
+            </div>
+            <CardDescription className="text-slate-400">Total pendapatan yang tercatat di sistem.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-1">
-                <p className="text-3xl font-bold">42</p>
-                <p className="text-xs opacity-70">Total Kunjungan</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-3xl font-bold">Rp 5.2M</p>
-                <p className="text-xs opacity-70">Estimasi Billing</p>
-              </div>
+            <div className="space-y-1 mb-8">
+              <p className="text-4xl font-bold">Rp {formatNumber(totalRevenue)}</p>
+              <p className="text-xs opacity-50 uppercase font-bold tracking-wider">Total Revenue</p>
             </div>
-            <Link href="/dashboard">
-              <Button variant="secondary" className="w-full mt-6">
-                Lihat Detail Dashboard
+            <Link href="/billing">
+              <Button variant="secondary" className="w-full font-bold bg-white text-slate-900 hover:bg-slate-200">
+                Kelola Tagihan & Invoice
               </Button>
             </Link>
           </CardContent>

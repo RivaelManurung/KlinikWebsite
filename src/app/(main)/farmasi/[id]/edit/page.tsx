@@ -84,7 +84,7 @@ function EditForm({ item, id }: { item: typeof stockData[0], id: string }) {
                 <Label htmlFor="category">Kategori</Label>
                 <Select 
                   value={formData.category} 
-                  onValueChange={(val: string) => setFormData({...formData, category: val})}
+                  onValueChange={(val: any) => setFormData({...formData, category: val})}
                 >
                   <SelectTrigger id="category" className="relative pl-10">
                     <Layers className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -102,7 +102,7 @@ function EditForm({ item, id }: { item: typeof stockData[0], id: string }) {
                 <Label htmlFor="type">Tipe Sediaan</Label>
                 <Select 
                   value={formData.type} 
-                  onValueChange={(val: string) => setFormData({...formData, type: val})}
+                  onValueChange={(val: any) => setFormData({...formData, type: val})}
                 >
                   <SelectTrigger id="type" className="relative pl-10">
                     <Pill className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -171,7 +171,7 @@ function EditForm({ item, id }: { item: typeof stockData[0], id: string }) {
                 <Label htmlFor="status">Status</Label>
                 <Select 
                   value={formData.status} 
-                  onValueChange={(val: string) => setFormData({...formData, status: val})}
+                  onValueChange={(val: any) => setFormData({...formData, status: val})}
                 >
                   <SelectTrigger id="status" className="relative pl-10">
                     <Info className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
